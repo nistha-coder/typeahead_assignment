@@ -331,18 +331,6 @@ http://localhost:5173
 
 ---
 
-# Demo Video
-
-Add a demo recording showing:
-
-1. Autocomplete suggestions
-2. Cache hit vs cache miss
-3. Trending mode
-4. Search submission
-5. Metrics dashboard
-6. Batch write behavior
-
----
 
 # Project Structure
 
@@ -359,16 +347,3 @@ typeahead-phase5/
 
 ---
 
-# Known Limitations
-
-* Cache is process-local and not Redis-backed
-* Batch buffer is not durable
-* Single-process Trie
-* No distributed coordination
-* No Kafka or message queue
-
----
-
-# License
-
-This repository currently does not include a license file.
