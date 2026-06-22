@@ -1,0 +1,346 @@
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.page {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.header { text-align: center; margin-bottom: 8px; }
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+/* ── Combobox wrapper ───────────────────────────────────────────────────── */
+.combobox { position: relative; }
+
+.inputRow {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1rem;
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input:focus { border-color: var(--accent); }
+.input::placeholder { color: var(--muted); }
+
+.searchBtn {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0 20px;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+}
+.searchBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+.searchBtn:not(:disabled):hover { opacity: 0.85; }
+
+/* ── Dropdown ───────────────────────────────────────────────────────────── */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  list-style: none;
+  overflow: hidden;
+  z-index: 100;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.statusRow {
+  padding: 12px 16px;
+  font-size: 0.875rem;
+}
+
+.option {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.1s;
+  gap: 12px;
+}
+.option:hover, .optionActive {
+  background: var(--accent-dim);
+}
+
+.optionQuery {
+  font-size: 0.9rem;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionCount {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* ── Meta strip ─────────────────────────────────────────────────────────── */
+.metaStrip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 28px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  border: 1px solid var(--border);
+}
+
+.pill_accent { border-color: var(--accent); color: var(--accent); }
+.pill_muted  { color: var(--muted); }
+/* Phase 3: HIT/MISS indicator on the cache pill -- reuses the existing
+   --green token rather than introducing a new color, since "cache hit"
+   is conceptually the same kind of "good/success" signal this app
+   doesn't currently have any other pill for. */
+.pill_good   { border-color: var(--green); color: var(--green); }
+
+.pillLabel { opacity: 0.7; }
+.pillValue  { font-weight: 600; }
+
+/* ── Result card ────────────────────────────────────────────────────────── */
+.resultCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resultRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.resultLabel {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  min-width: 120px;
+}
+
+.resultQuery {
+  font-size: 1rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.resultCount {
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.resultNote {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+/* ── Error card ─────────────────────────────────────────────────────────── */
+.errorCard {
+  background: var(--surface);
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+/* ── Shared ─────────────────────────────────────────────────────────────── */
+.muted  { color: var(--muted); }
+.error  { color: var(--red); font-size: 0.875rem; }
+
+/* ── Phase notes ────────────────────────────────────────────────────────── */
+.phaseNotes {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-top: 8px;
+}
+
+.notesTitle {
+  font-size: 0.8rem;
+  font-family: var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.notesList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.notesList li {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--border);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  margin-right: 6px;
+  color: var(--yellow);
+}
+
+/* ── Phase 5: panel row (Trending + Metrics side by side) ────────────────── */
+.panelRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 160px;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panelTitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.panelHint {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Trending list */
+.trendingList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trendingItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trendingRank {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  min-width: 16px;
+  text-align: right;
+}
+
+.trendingQuery {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trendingQuery:hover { text-decoration: underline; }
+
+.trendingScore {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Metrics list */
+.metricsList {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 12px;
+  align-items: baseline;
+}
+
+.metricLabel {
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.metricValue {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text);
+  text-align: right;
+}
+
+.metricHighlight {
+  color: var(--green);
+  font-weight: 700;
+}
